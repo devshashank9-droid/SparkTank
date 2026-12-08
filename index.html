@@ -750,6 +750,175 @@
         font-size: 48px;
         animation: bob 3s infinite;
       }
+      .psx-scroll {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding: calc(96px + env(safe-area-inset-top, 0px)) 5vw 60px;
+        -webkit-overflow-scrolling: touch;        pointer-events: none;
+      }
+      .rv.show .psx-scroll {
+        pointer-events: auto;
+      }
+      .rv .psx {
+        opacity: 0;
+        transform: translateY(46px) scale(0.92);
+        transition:
+          opacity 0.9s ease,
+          transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .rv.show .psx {
+        opacity: 1;
+        transform: none;
+      }
+      .psx {
+        max-width: 1180px;
+        margin: 0 auto;
+      }
+      .psx h3 {
+        font-weight: 800;
+        font-size: clamp(28px, 4.4vw, 52px);
+        line-height: 1.1;
+        text-align: center;
+      }
+      .psx-sub {
+        max-width: 620px;
+        margin: 14px auto 0;
+        text-align: center;
+        font-size: clamp(14px, 1.5vw, 18px);
+        color: #3a3d63;
+      }
+      .pgrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(440px, 1fr));
+        gap: 22px;
+        margin-top: 30px;
+      }
+      .pcard {
+        perspective: 1400px;
+        cursor: pointer;
+        outline-offset: 4px;
+        height: 395px;
+      }
+      .pin {
+        position: relative;
+        height: 100%;
+        transform-style: preserve-3d;
+        transition: transform 0.7s cubic-bezier(0.3, 0.8, 0.2, 1);
+      }
+      .pcard.flip .pin {
+        transform: rotateY(180deg);
+      }
+      .pf {
+        position: absolute;
+        inset: 0;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        border-radius: 28px;
+        padding: 20px 20px 16px;
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        background: rgba(255, 252, 242, 0.94);
+        border: 3px solid #fff;
+        box-shadow: 0 20px 50px #2f6fb044;
+        overflow: hidden;
+      }
+      .pback {
+        transform: rotateY(180deg);
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #bfe0f7 transparent;
+      }
+      .pf h4,
+      .pf h5,
+      .pf p {
+        margin: 0;
+        padding: 0;
+      }
+      .pno {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        color: #2f6fb0;
+        text-transform: uppercase;
+      }
+      .pfront h4 {
+        font-family: "Space Grotesk", sans-serif;
+        font-weight: 800;
+        font-size: 22px;
+        line-height: 1.2;
+        color: #1b1d44;
+        margin-top: 6px;
+      }
+      .ptag {
+        align-self: flex-start;
+        font-size: 12px;
+        font-weight: 600;
+        color: #2f6fb0;
+        background: #fff;
+        border: 2px solid #bfe0f7;
+        border-radius: 999px;
+        padding: 4px 12px;
+        margin-top: 4px;
+      }
+      .pcore {
+        font-size: 14px;
+        color: #3a3d63;
+        line-height: 1.5;
+        margin-top: 6px;
+      }
+      .pcore b {
+        display: block;
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #94a3b8;
+        margin-bottom: 2px;
+      }
+      .pback h5 {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        color: #2f6fb0;
+        margin-top: 2px;
+      }
+      .pback p {
+        font-size: 12.5px;
+        line-height: 1.45;
+        color: #3a3d63;
+      }
+      .phint {
+        margin-top: auto;
+        padding-top: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #94a3b8;
+      }
+      @media (max-width: 600px) {
+        .pgrid {
+          grid-template-columns: 1fr;
+        }
+        .pcard {
+          height: 470px;
+        }
+        .pf {
+          padding: 16px 16px 12px;
+          gap: 6px;
+        }
+        .pback p {
+          font-size: 12px;
+          line-height: 1.4;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pin {
+          transition: none;
+        }
+      }
       .seals {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -2597,6 +2766,78 @@
             Register Now
           </a>
         </div>
+        <!-- 2. Schedule Tab -->
+        <div class="sec p-8 md:p-12" id="schedule">
+          <div class="flex items-center justify-center mb-10">
+            <h2 class="text-4xl font-bold font-display text-slate-800">
+              Event Schedule
+            </h2>
+          </div>
+          <div
+            class="relative border-l-4 border-slate-200 ml-4 md:ml-10 space-y-10 pb-4"
+          >
+            <!-- Day 1 -->
+            <div class="relative pl-8 md:pl-12">
+              <div
+                class="absolute -left-[14px] top-1 w-6 h-6 rounded-full bg-iicPurple shadow-[0_0_0_4px_white]"
+              ></div>
+              <span
+                class="text-iicPurple font-black text-sm tracking-widest uppercase mb-1 block"
+                >Day 01</span
+              >
+              <h3 class="text-2xl font-bold text-slate-800 mb-2">
+                Ideation &amp; Team Assembly
+              </h3>
+              <p
+                class="text-slate-600 bg-white/50 p-4 rounded-xl border border-white/60"
+              >
+                1. Startup School – Learn the Startup Language
+                  Kick off with a fun, gamified introduction to startup terminologies, concepts, and the fundamentals of building a startup.
+                <br>
+                2. Problem Statement Reveal & Startup Building
+                  Unveil the problem statements and challenge participants to turn real-world problems into innovative startup ideas. Let the building begin!
+                <br>
+                3. Evaluation Round 1 – The First Checkpoint
+                  Teams present their initial progress and ideas for evaluation, receiving feedback to strengthen their startup concepts.
+                <br>
+                4. Evaluation Round 2 – The C-Suite Challenge
+                  Face the final evaluation panel, with judges taking on the roles of CEO, CTO, CFO, and CMO to assess each startup from different business and technical perspectives.
+                <br>
+                5. Results & Recognition
+                  Conclude the day with the announcement of finalist teams.
+              </p>
+            </div>
+            <!-- Day 2 -->
+            <div class="relative pl-8 md:pl-12">
+              <div
+                class="absolute -left-[14px] top-1 w-6 h-6 rounded-full bg-iicBlue shadow-[0_0_0_4px_white]"
+              ></div>
+              <span
+                class="text-iicBlue font-black text-sm tracking-widest uppercase mb-1 block"
+                >Day 02</span
+              >
+              <h3 class="text-2xl font-bold text-slate-800 mb-2">
+                Build, Pitch &amp; Celebrate
+              </h3>
+              <p
+                class="text-slate-600 bg-white/50 p-4 rounded-xl border border-white/60"
+              >
+                1. Startup Pitch – Present Your Vision
+                  The finalist teams from Day 1 take the stage to present their startups through a structured pitch deck, showcasing their ideas, business models, solutions, and vision before the panel of judges.
+                <br>
+                2. Final Evaluation & Winner Selection
+                  Judges evaluate the presentations and overall startup concepts to determine the winning teams and individual award recipients.
+                <br>
+                3. Awards & Recognition – Celebrate the Achievers
+                  Recognise outstanding performances across the following categories:
+                <br>
+                  Team Awards: Winner, Runner-Up, and Second Runner-Up.
+                <br>
+                  Individual Excellence Awards: Best CEO, Best CTO, Best CFO, and Best CMO.
+              </p>
+            </div>
+          </div>
+        </div>
         <div class="sec p-8 md:p-12" id="pitchdeck">
           <div class="text-center mb-10 st">
             <h2
@@ -2632,58 +2873,6 @@
                   ><span aria-hidden="true">⬇</span> Download PDF</a
                 >
               </div>
-            </div>
-          </div>
-        </div>
-        <!-- 2. Schedule Tab -->
-        <div class="sec p-8 md:p-12" id="schedule">
-          <div class="flex items-center justify-center mb-10">
-            <h2 class="text-4xl font-bold font-display text-slate-800">
-              Event Schedule
-            </h2>
-          </div>
-          <div
-            class="relative border-l-4 border-slate-200 ml-4 md:ml-10 space-y-10 pb-4"
-          >
-            <!-- Day 1 -->
-            <div class="relative pl-8 md:pl-12">
-              <div
-                class="absolute -left-[14px] top-1 w-6 h-6 rounded-full bg-iicPurple shadow-[0_0_0_4px_white]"
-              ></div>
-              <span
-                class="text-iicPurple font-black text-sm tracking-widest uppercase mb-1 block"
-                >Day 01</span
-              >
-              <h3 class="text-2xl font-bold text-slate-800 mb-2">
-                Ideation &amp; Team Assembly
-              </h3>
-              <p
-                class="text-slate-600 bg-white/50 p-4 rounded-xl border border-white/60"
-              >
-                Brainstorm groundbreaking ideas, validate market needs, and form
-                cross-disciplinary teams. End the day with a solidified problem
-                statement and an approved solution architecture.
-              </p>
-            </div>
-            <!-- Day 2 -->
-            <div class="relative pl-8 md:pl-12">
-              <div
-                class="absolute -left-[14px] top-1 w-6 h-6 rounded-full bg-iicBlue shadow-[0_0_0_4px_white]"
-              ></div>
-              <span
-                class="text-iicBlue font-black text-sm tracking-widest uppercase mb-1 block"
-                >Day 02</span
-              >
-              <h3 class="text-2xl font-bold text-slate-800 mb-2">
-                Build, Pitch &amp; Celebrate
-              </h3>
-              <p
-                class="text-slate-600 bg-white/50 p-4 rounded-xl border border-white/60"
-              >
-                A focused sprint to build your Minimum Viable Product (MVP) with
-                workshops , then present to a panel of judges. Ends with the
-                awards and a networking mixer.
-              </p>
             </div>
           </div>
         </div>
@@ -3365,18 +3554,225 @@
             <div class="cl c1"></div>
             <div class="cl c2"></div>
             <div class="cl c3"></div>
-            <div class="panel">
-              <div class="lock">🔒</div>
-              <h3>Problems are on their way</h3>
-              <p>
-                Great ventures begin with great problems. We are choosing the
-                best ones with care. Every statement will appear right here
-                soon.
-              </p>
-              <div class="seals">
-                <div class="seal"><b>PROBLEM 01</b><span>Sealed</span></div>
-                <div class="seal"><b>PROBLEM 02</b><span>Sealed</span></div>
-                <div class="seal"><b>PROBLEM 03</b><span>Sealed</span></div>
+            <div class="psx-scroll" id="psx-scroll">
+              <div class="psx">
+                <h3>Problem Statements</h3>
+                <p class="psx-sub">
+                  Ten software-only startup challenges for the 4-5 hour rapid-MVP
+                  sprint. Tap any card to flip it and read the full details.
+                </p>
+                <div class="pgrid">
+                <div class="pcard" role="button" tabindex="0" aria-pressed="false" aria-label="Problem statement 01: Hyperlocal Micro-Project &amp; Campus Gig Marketplace. Activate to flip.">
+                  <div class="pin">
+                    <div class="pf pfront">
+                      <span class="pno">PS 01</span>
+                      <h4>Hyperlocal Micro-Project &amp; Campus Gig Marketplace</h4>
+                      <span class="ptag">EdTech / Future of Work</span>
+                      <p class="pcore"><b>4-5 hr MVP core</b>Scoped task board, skill matching &amp; milestone escrow flow</p>
+                      <span class="phint">Tap to read details</span>
+                    </div>
+                    <div class="pf pback">
+                      <span class="pno">PS 01 &middot; Future of Work / Campus Talent SaaS</span>
+                      <h5>The problem</h5>
+                      <p>Local businesses, NGOs, PhD researchers, and startups frequently need short-term execution help (field surveys, cataloguing, basic design, data tagging, documentation), while college and polytechnic students struggle to find verified, paid micro-projects near campus without relying on scattered WhatsApp forwards.</p>
+                      <h5>Solution and MVP scope</h5>
+                      <p>Build a two-sided local gig platform where verified businesses/researchers post fixed-scope micro-tasks with clear deliverables, deadlines, and budgets. For the 4-5 hour MVP, demonstrate task posting, student skill-tag matching, application shortlisting, and a milestone-based payout status tracker.</p>
+                      <h5>Business model and scalability</h5>
+                      <p>Take-rate commission (8-12%) on completed micro-projects, paid featured listings for local businesses, and verified campus talent subscriptions for recruiters.</p>
+                      <span class="phint">Tap to flip back</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="pcard" role="button" tabindex="0" aria-pressed="false" aria-label="Problem statement 02: Verified Student Accommodation &amp; PG Discovery Platform. Activate to flip.">
+                  <div class="pin">
+                    <div class="pf pfront">
+                      <span class="pno">PS 02</span>
+                      <h4>Verified Student Accommodation &amp; PG Discovery Platform</h4>
+                      <span class="ptag">PropTech / Student Living</span>
+                      <p class="pcore"><b>4-5 hr MVP core</b>Crowdsourced PG verification, transparent cost calculator &amp; roommate/slot booking</p>
+                      <span class="phint">Tap to read details</span>
+                    </div>
+                    <div class="pf pback">
+                      <span class="pno">PS 02 &middot; PropTech / Student Living</span>
+                      <h5>The problem</h5>
+                      <p>Students relocating to college hubs like Kota face outdated listings, hidden electricity/mess charges, fake photos, and broker spam, forcing families to waste days visiting unavailable or unsuitable hostels and PGs.</p>
+                      <h5>Solution and MVP scope</h5>
+                      <p>Build a transparent, campus-anchored PG and flat discovery web app. Your MVP should feature a true-cost monthly calculator (rent + electricity + food + deposit), verified student reviews, live room availability status, commute distance filters, and instant visit-slot scheduling.</p>
+                      <h5>Business model and scalability</h5>
+                      <p>Lead-generation fees or SaaS subscription from verified PG/hostel owners, zero-brokerage digital rental agreements, and bundled student services (laundry, tiffin, Wi-Fi).</p>
+                      <span class="phint">Tap to flip back</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="pcard" role="button" tabindex="0" aria-pressed="false" aria-label="Problem statement 03: Trust-Verified Academic Gear &amp; Component Exchange. Activate to flip.">
+                  <div class="pin">
+                    <div class="pf pfront">
+                      <span class="pno">PS 03</span>
+                      <h4>Trust-Verified Academic Gear &amp; Component Exchange</h4>
+                      <span class="ptag">Circular Economy / Campus Commerce</span>
+                      <p class="pcore"><b>4-5 hr MVP core</b>Course-matched listings, rental deposit logic &amp; campus handover scheduler</p>
+                      <span class="phint">Tap to read details</span>
+                    </div>
+                    <div class="pf pback">
+                      <span class="pno">PS 03 &middot; Circular Economy / Peer-to-Peer Commerce</span>
+                      <h5>The problem</h5>
+                      <p>Engineering drafters, lab coats, calculators, microcontrollers, and semester textbooks sit idle after exams while incoming batches overpay for new items, because existing WhatsApp groups lack searchability, trust, and structured handovers.</p>
+                      <h5>Solution and MVP scope</h5>
+                      <p>Create a college-email-gated marketplace to buy, sell, rent, or donate academic gear. In 4-5 hours, build syllabus/semester-based item matching, condition grading tags, a security-deposit hold workflow for short-term rentals (e.g., exam calculators/sensors), and campus canteen/gate handover slot booking.</p>
+                      <h5>Business model and scalability</h5>
+                      <p>Small transaction/rental facilitation fee, refundable deposit float, and B2B partnerships with local campus stationery/component shops for new-item fulfilment.</p>
+                      <span class="phint">Tap to flip back</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="pcard" role="button" tabindex="0" aria-pressed="false" aria-label="Problem statement 04: Time-Critical Campus Surplus Food &amp; Biowaste Ops Platform. Activate to flip.">
+                  <div class="pin">
+                    <div class="pf pfront">
+                      <span class="pno">PS 04</span>
+                      <h4>Time-Critical Campus Surplus Food &amp; Biowaste Ops Platform</h4>
+                      <span class="ptag">FoodTech / Sustainability SaaS</span>
+                      <p class="pcore"><b>4-5 hr MVP core</b>Time-window NGO dispatch alert system &amp; mess waste analytics dashboard</p>
+                      <span class="phint">Tap to read details</span>
+                    </div>
+                    <div class="pf pback">
+                      <span class="pno">PS 04 &middot; FoodTech / Sustainability SaaS</span>
+                      <h5>The problem</h5>
+                      <p>Hostel messes, canteens, and college fests generate untouched surplus food that spoils before NGOs are notified, while unavoidable prep/plate waste goes unmeasured into landfills.</p>
+                      <h5>Solution and MVP scope</h5>
+                      <p>Build a dual-workflow operations platform for institutional kitchens. Workflow 1 triggers one-click surplus alerts with a countdown safety timer (preventing spoiled donations) and instant NGO claim/pickup verification. Workflow 2 logs daily segregated organic waste weights and generates an automated monthly sustainability and ESG impact scorecard for college administrators.</p>
+                      <h5>Business model and scalability</h5>
+                      <p>B2B SaaS subscription for universities, corporate cafeterias, and marriage/event venues looking to cut waste disposal costs and meet sustainability compliance.</p>
+                      <span class="phint">Tap to flip back</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="pcard" role="button" tabindex="0" aria-pressed="false" aria-label="Problem statement 05: Campus Heat-Risk Diagnosis &amp; Cooling ROI Planner. Activate to flip.">
+                  <div class="pin">
+                    <div class="pf pfront">
+                      <span class="pno">PS 05</span>
+                      <h4>Campus Heat-Risk Diagnosis &amp; Cooling ROI Planner</h4>
+                      <span class="ptag">ClimateTech / Geospatial SaaS</span>
+                      <p class="pcore"><b>4-5 hr MVP core</b>Campus hotspot mapping &amp; cost-benefit simulator for cooling upgrades</p>
+                      <span class="phint">Tap to read details</span>
+                    </div>
+                    <div class="pf pback">
+                      <span class="pno">PS 05 &middot; ClimateTech / Urban &amp; Campus Analytics</span>
+                      <h5>The problem</h5>
+                      <p>Campuses across hot regions suffer from heat-trapping roofs, unshaded walkways, and high classroom cooling loads, yet facility managers lack data-backed ROI comparisons to decide between cool-roof paint, shade structures, insulation, or tree cover.</p>
+                      <h5>Solution and MVP scope</h5>
+                      <p>Build an interactive campus heat-audit and intervention simulator. Using campus map zones (or uploaded floor/site layouts) and open weather/surface inputs, allow administrators to flag thermal hotspots and compare cooling interventions by estimated temperature drop, upfront CapEx, water usage, maintenance cost, and payback period.</p>
+                      <h5>Business model and scalability</h5>
+                      <p>B2B SaaS licensing to universities, industrial parks, and municipal bodies, plus commission/referral partnerships with cool-roofing and green-building vendors.</p>
+                      <span class="phint">Tap to flip back</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="pcard" role="button" tabindex="0" aria-pressed="false" aria-label="Problem statement 06: Grid-Outage Power-Hub Locator &amp; Micro-Subscription Platform. Activate to flip.">
+                  <div class="pin">
+                    <div class="pf pfront">
+                      <span class="pno">PS 06</span>
+                      <h4>Grid-Outage Power-Hub Locator &amp; Micro-Subscription Platform</h4>
+                      <span class="ptag">CleanTech Ops / Community SaaS</span>
+                      <p class="pcore"><b>4-5 hr MVP core</b>Live inverter/solar study-hub seat booking, outage alerts &amp; micro-billing</p>
+                      <span class="phint">Tap to read details</span>
+                    </div>
+                    <div class="pf pback">
+                      <span class="pno">PS 06 &middot; CleanTech Ops / Community SaaS</span>
+                      <h5>The problem</h5>
+                      <p>During prolonged power cuts in semi-urban areas, student PG clusters, or exam weeks, students lose access to laptop charging, Wi-Fi, and lit study spaces, while local cafes, libraries, and solar/inverter-equipped shops sit underutilized.</p>
+                      <h5>Solution and MVP scope</h5>
+                      <p>Build an “Airbnb for Power &amp; Study Seats” platform that connects students during outages to verified nearby solar/inverter-backed study spots, cafes, and community hubs. The 4-5 hour MVP should support live seat/plug availability, outage-triggered alerts, hourly micro-pass booking via UPI flow, and host payout tracking.</p>
+                      <h5>Business model and scalability</h5>
+                      <p>Pay-per-hour micro-pass commissions, student exam-season subscriptions, and sponsored free-access passes funded by CSR or EdTech brands.</p>
+                      <span class="phint">Tap to flip back</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="pcard" role="button" tabindex="0" aria-pressed="false" aria-label="Problem statement 07: Zero-Fare Campus Mobility &amp; Ad-Sponsored Transit Platform. Activate to flip.">
+                  <div class="pin">
+                    <div class="pf pfront">
+                      <span class="pno">PS 07</span>
+                      <h4>Zero-Fare Campus Mobility &amp; Ad-Sponsored Transit Platform</h4>
+                      <span class="ptag">Mobility / FinTech &amp; AdTech</span>
+                      <p class="pcore"><b>4-5 hr MVP core</b>Shuttle routing/pass app + unit-economics &amp; sponsorship revenue engine</p>
+                      <span class="phint">Tap to read details</span>
+                    </div>
+                    <div class="pf pback">
+                      <span class="pno">PS 07 &middot; MobilityTech / FinTech &amp; AdTech</span>
+                      <h5>The problem</h5>
+                      <p>Students on large campuses endure long commutes in extreme weather, but universities rarely run free shuttle fleets because vehicle CapEx, driver salaries, and maintenance drain budgets.</p>
+                      <h5>Solution and MVP scope</h5>
+                      <p>Build the digital passenger app and operator monetization dashboard for a zero-fare campus e-rickshaw/shuttle network. The MVP must combine live route/stop queue management and student QR boarding passes with a B2B sponsorship engine (selling in-app splash ads, geo-fenced local food/coaching coupons, and off-peak campus parcel/cargo slots) that proves unit-economics profitability without university subsidies.</p>
+                      <h5>Business model and scalability</h5>
+                      <p>Hyperlocal student-targeted advertising (edtech, cafes, events), campus B2B cargo/document delivery fees, and paid visitor/event shuttle passes.</p>
+                      <span class="phint">Tap to flip back</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="pcard" role="button" tabindex="0" aria-pressed="false" aria-label="Problem statement 08: Courier-Agnostic Hostel Parcel &amp; Reverse-Logistics App. Activate to flip.">
+                  <div class="pin">
+                    <div class="pf pfront">
+                      <span class="pno">PS 08</span>
+                      <h4>Courier-Agnostic Hostel Parcel &amp; Reverse-Logistics App</h4>
+                      <span class="ptag">LogisticsTech / Campus SaaS</span>
+                      <p class="pcore"><b>4-5 hr MVP core</b>OCR label scanner, dynamic student OTP handover &amp; return queue manager</p>
+                      <span class="phint">Tap to read details</span>
+                    </div>
+                    <div class="pf pback">
+                      <span class="pno">PS 08 &middot; LogisticsTech / Campus Operations SaaS</span>
+                      <h5>The problem</h5>
+                      <p>Restricted hostel gates turn into chaotic piles of parcels because students are in lectures, guards use error-prone paper registers, and returns/exchanges get missed.</p>
+                      <h5>Solution and MVP scope</h5>
+                      <p>Build a zero-hardware mobile web app for gate security and hostel mailrooms that works across Amazon, Flipkart, Delhivery, and India Post without needing courier APIs. In 4-5 hours, implement camera/OCR parcel-label text extraction (auto-detecting student name/phone/AWB), instant WhatsApp/app OTP notification, 5-second student OTP pickup verification, and a return-pickup queue.</p>
+                      <h5>Business model and scalability</h5>
+                      <p>Annual SaaS license per hostel/gated society, or a nominal per-parcel convenience/storage pass for high-volume student hostels.</p>
+                      <span class="phint">Tap to flip back</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="pcard" role="button" tabindex="0" aria-pressed="false" aria-label="Problem statement 09: Smart Campus Space Utilization &amp; Resource OS. Activate to flip.">
+                  <div class="pin">
+                    <div class="pf pfront">
+                      <span class="pno">PS 09</span>
+                      <h4>Smart Campus Space Utilization &amp; Resource OS</h4>
+                      <span class="ptag">B2B SaaS / Campus Operations</span>
+                      <p class="pcore"><b>4-5 hr MVP core</b>Live classroom/lab booking conflict resolver &amp; underutilization analytics</p>
+                      <span class="phint">Tap to read details</span>
+                    </div>
+                    <div class="pf pback">
+                      <span class="pno">PS 09 &middot; B2B SaaS / EdTech Operations</span>
+                      <h5>The problem</h5>
+                      <p>Universities manage hundreds of classrooms, labs, seminar halls, and sports courts via disconnected spreadsheets and paper approvals, causing booking clashes, idle labs, and wasted AC/electricity in half-empty rooms.</p>
+                      <h5>Solution and MVP scope</h5>
+                      <p>Build a unified campus space-scheduling and utilization dashboard. Using CSV timetable imports, allow faculty and student clubs to view live room availability, request instant conflict-free bookings, track energy-waste flags (underutilized large halls), and view heatmaps of peak vs. idle campus infrastructure.</p>
+                      <h5>Business model and scalability</h5>
+                      <p>Annual institutional SaaS subscription tiered by campus student count, expandable into event-ticketing and alumni facility booking modules.</p>
+                      <span class="phint">Tap to flip back</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="pcard" role="button" tabindex="0" aria-pressed="false" aria-label="Problem statement 10: Proactive Academic Workload &amp; Attendance Co-Pilot. Activate to flip.">
+                  <div class="pin">
+                    <div class="pf pfront">
+                      <span class="pno">PS 10</span>
+                      <h4>Proactive Academic Workload &amp; Attendance Co-Pilot</h4>
+                      <span class="ptag">AI Productivity / EdTech</span>
+                      <p class="pcore"><b>4-5 hr MVP core</b>Adaptive schedule optimizer with attendance-shortage risk alerts</p>
+                      <span class="phint">Tap to read details</span>
+                    </div>
+                    <div class="pf pback">
+                      <span class="pno">PS 10 &middot; AI Productivity / EdTech</span>
+                      <h5>The problem</h5>
+                      <p>Students juggle attendance thresholds (75% rules), lab files, midterms, hackathons, and placement prep across static calendars, realizing too late when an attendance drop or assignment pile-up becomes unrecoverable.</p>
+                      <h5>Solution and MVP scope</h5>
+                      <p>Build an intelligent student co-pilot that ingests a semester timetable, attendance log, and upcoming deadlines to compute a live “Attendance Safe-Bunk Buffer” per subject and auto-generate an adaptive daily study/task schedule. When a class is missed or a new deadline is added, the system dynamically re-balances priorities and explains trade-offs.</p>
+                      <h5>Business model and scalability</h5>
+                      <p>Freemium B2C student model (free attendance/schedule tracker; paid AI exam-crunch planner and resume/project tracker) plus B2B college student-success analytics.</p>
+                      <span class="phint">Tap to flip back</span>
+                    </div>
+                  </div>
+                </div>
+                </div>
               </div>
             </div>
           </div>
@@ -3595,6 +3991,27 @@
           if (e.key === "Escape") closePS();
         });
         upd();
+      })();
+    </script>
+    <script>
+      (function () {
+        var grid = document.querySelector(".pgrid");
+        function flip(c) {
+          var on = c.classList.toggle("flip");
+          c.setAttribute("aria-pressed", on ? "true" : "false");
+        }
+        grid.addEventListener("click", function (e) {
+          var c = e.target.closest(".pcard");
+          if (c) flip(c);
+        });
+        grid.addEventListener("keydown", function (e) {
+          if (e.key !== "Enter" && e.key !== " ") return;
+          var c = e.target.closest(".pcard");
+          if (c) {
+            e.preventDefault();
+            flip(c);
+          }
+        });
       })();
     </script>
     <svg height="0" style="position: absolute" width="0">
